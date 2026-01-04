@@ -1,0 +1,169 @@
+:root {
+  --color-blue: #3b82f6;
+  --color-green: #10b981;
+  --color-red: #ef4444;
+  --color-gray: #626262;
+  --color-white: #ffffff;
+  --color-light-red: #fee2e2;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background-color: #f3f4f6;
+}
+
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 1rem;
+}
+
+.card {
+  background: var(--color-white);
+  border-radius: 8px;
+  padding: 3rem 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  min-width: 300px;
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+.card.error {
+  border: 2px solid var(--color-red);
+  background-color: var(--color-light-red);
+}
+
+.price-title {
+  font-size: 1.5rem;
+  color: var(--color-gray);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.price-display {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: var(--color-blue);
+  font-family: 'Monaco', 'Courier New', monospace;
+  margin-bottom: 1rem;
+}
+
+.change-display {
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: 'Monaco', 'Courier New', monospace;
+  margin-bottom: 2rem;
+}
+
+.change-display.positive {
+  color: var(--color-green);
+}
+
+.change-display.negative {
+  color: var(--color-red);
+}
+
+.loading {
+  font-size: 1.25rem;
+  color: var(--color-gray);
+  animation: pulse 1.5s ease-in-out infinite;
+  padding: 2rem 0;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.error-message {
+  color: var(--color-red);
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-secondary {
+  background-color: #d1d5db;
+  color: var(--color-gray);
+}
+
+.btn-secondary:hover {
+  background-color: #9ca3af;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .price-display {
+    font-size: 2.5rem;
+  }
+
+  .change-display {
+    font-size: 1.25rem;
+  }
+
+  .card {
+    padding: 2rem 1.5rem;
+    min-width: 280px;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
